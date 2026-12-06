@@ -14,9 +14,12 @@ export function getErrorMessage(error) {
 
     if (response.status === 429) {
         // Retry-After is exposed by the backend's CORS config, so we can read it here
+        const serverMessage = response.data?.message || 'Too many requests.';
         const retryAfterSeconds = Number(response.headers?.['retry-after']);
-        const waitHint = retryAfterSeconds ? ` Try again in about ${Math.ceil(retryAfterSeconds / 60)} minute(s).` : '';
-        return `${response.data?.message || 'Too many requests.'}${waitHint}`;
+        // Only add our own hint if the server's message doesn't already say how long to wait
+        const alreadyMentionsWait = /minute|second/i.test(serverMessage);
+        const waitHint = retryAfterSeconds && !alreadyMentionsWait ? ` Try again in about ${Math.ceil(retryAfterSeconds / 60)} minute(s).` : '';
+        return `${serverMessage}${waitHint}`;
     }
 
     return response.data?.message || `Request failed (${response.status})`;

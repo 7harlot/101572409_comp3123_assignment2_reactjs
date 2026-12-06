@@ -10,6 +10,11 @@ describe('getErrorMessage', () => {
         expect(getErrorMessage(error)).toBe('Too many requests. Try again in about 10 minute(s).');
     });
 
+    it('does not repeat the wait time when the server already gives it', () => {
+        const error = { response: { status: 429, headers: { 'retry-after': '900' }, data: { message: 'Too many failed login attempts. Please try again in 15 minutes.' } } };
+        expect(getErrorMessage(error)).toBe('Too many failed login attempts. Please try again in 15 minutes.');
+    });
+
     it('explains network/CORS failures and timeouts', () => {
         expect(getErrorMessage({ code: 'ERR_NETWORK' })).toMatch(/Cannot reach the server/);
         expect(getErrorMessage({ code: 'ECONNABORTED' })).toMatch(/too long/);
