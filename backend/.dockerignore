@@ -1,0 +1,9 @@
+# Keep the image small and secret-free: these never get copied into it
+node_modules
+.env
+logs/*.log
+uploads/*
+test
+postman
+*.md
+.git

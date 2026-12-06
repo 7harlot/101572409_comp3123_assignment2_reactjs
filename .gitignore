@@ -1,0 +1,12 @@
+# Each app also has its own .gitignore; these cover the whole repo.
+node_modules/
+.env
+.env.local
+dist/
+backend/logs/*.log
+!backend/logs/sample.log
+backend/uploads/*
+!backend/uploads/.gitkeep
+.DS_Store
+Thumbs.db
+__MACOSX/
