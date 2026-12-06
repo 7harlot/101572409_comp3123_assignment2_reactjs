@@ -1,0 +1,58 @@
+# Runs the whole app with one command:   docker compose up --build
+#
+#   Browser ──► http://localhost:5173  (frontend: nginx serving the React build)
+#      │
+#      └──────► http://localhost:3000  (backend: Express API; the browser calls it directly, hence CORS)
+#                     │
+#                     └──► mongo:27017  (MongoDB, reachable ONLY from inside the Docker network)
+#
+# Services find each other by service name on Compose's private network ("mongo", "backend").
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db # database files survive `docker compose down` (use `down -v` to wipe)
+    # No "ports:" on purpose: MongoDB is not exposed to your machine or the internet, only to the backend.
+    # (Uncomment to inspect it with Compass at mongodb://localhost:27017)
+    # ports:
+    #   - "27017:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: ./backend/.env # JWT_SECRET etc. (copy backend/.env.example to backend/.env first)
+    environment:
+      # Overrides the value in .env: inside Docker, "mongo" is the database container's hostname
+      MONGODB_URI: mongodb://mongo:27017
+      CORS_ORIGINS: http://localhost:5173
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    volumes:
+      - uploads:/app/uploads # profile pictures survive rebuilds
+      - ./backend/logs:/app/logs # log files appear in backend/logs on your machine
+    depends_on:
+      mongo:
+        condition: service_healthy # don't start the API until MongoDB answers pings
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:3000 # what the browser calls (see frontend/Dockerfile)
+    restart: unless-stopped
+    ports:
+      - "5173:80" # nginx listens on 80 inside the container
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:
+  uploads:
