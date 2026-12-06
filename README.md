@@ -237,3 +237,53 @@ Taken from the Docker Compose stack running on `localhost:5173` / `localhost:300
 **Docker Compose: `docker compose up` creating the network and the mongo, backend and frontend containers**
 
 ![docker compose up](screenshots/19-docker-compose-up.png)
+
+**MongoDB data: the `comp3123_assignment2` database inside the mongo container (passwords stored as bcrypt hashes, each employee linked to its owner by `user`)**
+
+![MongoDB data](screenshots/20-mongodb-data.png)
+
+### Postman API tests
+
+**Postman: GET /health (200, database connected)**
+
+![Postman: GET /health (200, database connected)](screenshots/21-postman-health.png)
+
+**Postman: signup (201)**
+
+![Postman: signup (201)](screenshots/22-postman-signup.png)
+
+**Postman: login returns the JWT (200)**
+
+![Postman: login returns the JWT (200)](screenshots/23-postman-login.png)
+
+**Postman: create employee (201), owner set from the token**
+
+![Postman: create employee (201), owner set from the token](screenshots/24-postman-create-employee.png)
+
+**Postman: list my employees (200)**
+
+![Postman: list my employees (200)](screenshots/25-postman-get-all-employees.png)
+
+**Postman: update employee (200)**
+
+![Postman: update employee (200)](screenshots/26-postman-update-employee.png)
+
+**Postman: User A reading User B's employee is refused (403)**
+
+![Postman: User A reading User B's employee is refused (403)](screenshots/27-postman-ownership-403.png)
+
+**Postman: search by department, partial and case-insensitive (200)**
+
+![Postman: search by department, partial and case-insensitive (200)](screenshots/28-postman-search.png)
+
+**Postman: profile picture upload with multipart/form-data (200)**
+
+![Postman: profile picture upload with multipart/form-data (200)](screenshots/29-postman-upload-picture.png)
+
+**Postman: delete employee (204)**
+
+![Postman: delete employee (204)](screenshots/30-postman-delete-employee.png)
+
+**Postman Collection Runner: 117/117 tests passing**
+
+![Postman Collection Runner: 117/117 tests passing](screenshots/31-postman-run-all-passing.png)
