@@ -152,7 +152,7 @@ JWT auth, bcrypt hashing, per-user ownership, express-validator on every input, 
 cd backend && npm test          # 11 tests: search, upload, CORS, ownership
 
 # Frontend unit/component tests
-cd frontend && npm test         # 11 tests: token handling, error messages, protected route, 401 logout, search
+cd frontend && npm test         # 12 tests: token handling, error messages, protected route, 401 logout, search
 
 # Postman: import backend/postman/COMP3123_Assignment2.postman_collection.json and Run collection
 #   60 requests / 117 assertions (see backend/README.md)
@@ -160,4 +160,76 @@ cd frontend && npm test         # 11 tests: token handling, error messages, prot
 
 ## Screenshots
 
-_TODO: add screenshots of login, employee list, search results, add/edit form with picture, details page, a 401/429 message, and `docker compose ps`._
+Taken from the Docker Compose stack running on `localhost:5173` / `localhost:3000`.
+
+**Sign up (client-side validation mirrors the backend rules)**
+
+![Sign up (client-side validation mirrors the backend rules)](screenshots/01-signup.png)
+
+**Log in with username or email**
+
+![Log in with username or email](screenshots/02-login.png)
+
+**Protected employee list, empty state**
+
+![Protected employee list, empty state](screenshots/03-empty-list.png)
+
+**Add employee with a profile picture preview**
+
+![Add employee with a profile picture preview](screenshots/04-add-employee-with-picture.png)
+
+**Details page: picture served from the backend /uploads**
+
+![Details page: picture served from the backend /uploads](screenshots/05-employee-details.png)
+
+**List with pictures (one employee without a picture shows initials)**
+
+![List with pictures (one employee without a picture shows initials)](screenshots/06-employee-list.png)
+
+**Edit: change position and add a picture**
+
+![Edit: change position and add a picture](screenshots/07-edit-employee.png)
+
+**After saving the edit**
+
+![After saving the edit](screenshots/08-after-edit.png)
+
+**Search by department: "engin" finds Engineering (partial, case-insensitive)**
+
+![Search by department: "engin" finds Engineering (partial, case-insensitive)](screenshots/09-search-department.png)
+
+**Search by position: "designer"**
+
+![Search by position: "designer"](screenshots/10-search-position.png)
+
+**Client-side validation errors under each field**
+
+![Client-side validation errors under each field](screenshots/11-validation-errors.png)
+
+**Server 409: duplicate employee email**
+
+![Server 409: duplicate employee email](screenshots/12-duplicate-email-409.png)
+
+**Delete with a confirm step**
+
+![Delete with a confirm step](screenshots/13-delete-confirm.png)
+
+**After delete**
+
+![After delete](screenshots/14-after-delete.png)
+
+**Ownership: opening another user's employee gives the server's 403**
+
+![Ownership: opening another user's employee gives the server's 403](screenshots/15-other-users-employee-403.png)
+
+**Tampered token: API answers 401, the UI logs out and shows why**
+
+![Tampered token: API answers 401, the UI logs out and shows why](screenshots/16-invalid-token-401.png)
+
+**Not logged in: protected page redirects to login**
+
+![Not logged in: protected page redirects to login](screenshots/17-protected-route-redirect.png)
+
+**Rate limit: too many failed logins gives 429 with the wait time**
+
+![Rate limit: too many failed logins gives 429 with the wait time](screenshots/18-rate-limit-429.png)
