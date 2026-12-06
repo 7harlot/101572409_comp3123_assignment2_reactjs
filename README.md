@@ -233,3 +233,7 @@ Taken from the Docker Compose stack running on `localhost:5173` / `localhost:300
 **Rate limit: too many failed logins gives 429 with the wait time**
 
 ![Rate limit: too many failed logins gives 429 with the wait time](screenshots/18-rate-limit-429.png)
+
+**Docker Compose: `docker compose up` creating the network and the mongo, backend and frontend containers**
+
+![docker compose up](screenshots/19-docker-compose-up.png)
